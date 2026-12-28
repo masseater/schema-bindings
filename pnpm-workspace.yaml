@@ -14,11 +14,10 @@ catalog:
   "@effect/platform-node-shared": 4.2.2
   "@effect/platform-node": 4.2.2
   "@effect/vitest": 4.2.2
-  "@r_masseater/msch": 0.207.1
+  "@r_masseater/msch": 0.212.0
   "@r_masseater/node-repo": 0.20.1
   "@r_masseater/quinvaro": 0.5.1
   "@types/node": 26.6.12
-  oxlint-tsgolint: 7.1.2000
   "@vscode/tree-sitter-wasm": 0.3.1
   publint: 0.3.25
   quicktype-core: 26.1.0
@@ -55,13 +54,11 @@ minimumReleaseAgeExclude:
   - "@effect/*"
   - vite-plus
   - oxlint
-  - oxlint-tsgolint
   - oxfmt
   - tsrs
   - vitest
   - "@voidzero-dev/*"
   - "@oxlint/*"
-  - "@oxlint-tsgolint/*"
   - "@oxfmt/*"
   - "@oxc-project/*"
   - "@tsrs/*"
