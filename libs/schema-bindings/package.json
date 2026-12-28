@@ -1,6 +1,6 @@
 {
-  "name": "@r_masseater/tarquelo",
-  "version": "0.1.5",
+  "name": "@r_masseater/schema-bindings",
+  "version": "0.0.0",
   "description": "Writes the Rust and C# types of Effect Schema definitions into files with one command, and its check reports files that are out of date and copies that someone wrote by hand.",
   "keywords": [
     "code-generation",
@@ -11,15 +11,15 @@
     "serde",
     "tanstack-intent"
   ],
-  "homepage": "https://github.com/masseater/ecosystems/tree/main/libs/tarquelo#readme",
+  "homepage": "https://github.com/masseater/schema-bindings/tree/main/libs/schema-bindings#readme",
   "bugs": {
     "url": "https://github.com/masseater/masseater.dev/issues"
   },
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/masseater/ecosystems.git",
-    "directory": "libs/tarquelo"
+    "url": "git+https://github.com/masseater/schema-bindings.git",
+    "directory": "libs/schema-bindings"
   },
   "files": [
     "LICENSE",
@@ -48,8 +48,8 @@
     "@effect/platform-node-shared": "catalog:",
     "@effect/sql-sqlite-node": "catalog:",
     "@effect/vitest": "catalog:",
-    "@r_masseater/node-repo": "workspace:*",
-    "@r_masseater/quinvaro": "workspace:*",
+    "@r_masseater/node-repo": "catalog:",
+    "@r_masseater/quinvaro": "catalog:",
     "@types/node": "catalog:",
     "@vscode/tree-sitter-wasm": "catalog:",
     "effect": "catalog:stack",
@@ -60,8 +60,8 @@
   "peerDependencies": {
     "@effect/platform-node-shared": "^4.1.0",
     "@effect/sql-sqlite-node": "^4.1.0",
-    "@r_masseater/node-repo": "workspace:*",
-    "@r_masseater/quinvaro": "workspace:*",
+    "@r_masseater/node-repo": "catalog:",
+    "@r_masseater/quinvaro": "catalog:",
     "@vscode/tree-sitter-wasm": ">=0.3.1",
     "effect": "^4.1.0",
     "quicktype-core": ">=26.0.0"

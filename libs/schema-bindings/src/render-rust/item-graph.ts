@@ -3,7 +3,7 @@ import { Array, Match, Option, Predicate, pipe } from "effect";
 import { within } from "#/render-rust/rust-type.ts";
 import type { Field, Item, Ty } from "#/rust-item/index.ts";
 
-/** @hime5 tarquelo.item-graph.place */
+/** @hime5 schema-bindings.item-graph.place */
 export type Place = Readonly<{ path: string; ty: Ty }>;
 
 export const fieldsIn = (item: Item): readonly Field[] =>
@@ -64,7 +64,7 @@ export const lookup = (items: readonly Item[]): ((name: string) => Option.Option
   return (name) => Option.fromNullishOr(byName.get(name));
 };
 
-/** @hime5 tarquelo.item-graph.reached */
+/** @hime5 schema-bindings.item-graph.reached */
 export type Reached = (item: Item) => readonly Item[];
 
 export const reachedIn = (items: readonly Item[]): Reached => {

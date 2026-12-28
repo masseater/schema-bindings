@@ -3,16 +3,16 @@ import { Array, Match, Option, pipe } from "effect";
 import { prim } from "#/rust-item/index.ts";
 import type { Ty } from "#/rust-item/index.ts";
 
-/** @hime5 tarquelo.rust-type.wide-integers */
+/** @hime5 schema-bindings.rust-type.wide-integers */
 const WIDE_INTEGERS = new Set(["i64", "u64"]);
 
-/** @hime5 tarquelo.rust-type.specta-number */
+/** @hime5 schema-bindings.rust-type.specta-number */
 const SPECTA_NUMBER = "specta_typescript::Number";
 
-/** @hime5 tarquelo.rust-type.specta-unknown */
+/** @hime5 schema-bindings.rust-type.specta-unknown */
 const SPECTA_UNKNOWN = "specta_typescript::Unknown";
 
-/** @hime5 tarquelo.rust-type.single */
+/** @hime5 schema-bindings.rust-type.single */
 const SINGLE = 1;
 
 const tupleType = (items: readonly string[]): string =>
@@ -35,7 +35,7 @@ export const rustType = (ty: Ty): string =>
     }),
   );
 
-/** @hime5 tarquelo.rust-type.alias-of */
+/** @hime5 schema-bindings.rust-type.alias-of */
 export type AliasOf = (name: string) => Option.Option<Ty>;
 
 export const takesNull =

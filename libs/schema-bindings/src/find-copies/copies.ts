@@ -6,7 +6,7 @@ import { rustDeclarations } from "./rust-declarations.ts";
 
 type Finding = Parameters<typeof reportFindings>[0]["findings"][number];
 
-/** @hime5 tarquelo.copies.rust-file */
+/** @hime5 schema-bindings.copies.rust-file */
 const RUST_FILE = ".rs";
 
 const siblingsOf = Effect.fn(function* siblingsOf(output: string) {

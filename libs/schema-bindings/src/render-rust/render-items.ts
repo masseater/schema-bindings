@@ -8,7 +8,7 @@ import type { Field, Item, Struct, Tagged, Ty, Variant } from "#/rust-item/index
 
 import { attribute, docLines, escape } from "./rust-text.ts";
 
-/** @hime5 tarquelo.render-items.style */
+/** @hime5 schema-bindings.render-items.style */
 export interface Style {
   readonly derive: (base: readonly string[]) => string;
   readonly specta: (field: Field) => Option.Option<Ty>;
@@ -16,19 +16,19 @@ export interface Style {
   readonly comparable: (item: Item) => boolean;
 }
 
-/** @hime5 tarquelo.render-items.comparable-derives */
+/** @hime5 schema-bindings.render-items.comparable-derives */
 const COMPARABLE = ["Debug", "Clone", "PartialEq"];
 
-/** @hime5 tarquelo.render-items.eq-derives */
+/** @hime5 schema-bindings.render-items.eq-derives */
 const EQ = [...COMPARABLE, "Eq"];
 
-/** @hime5 tarquelo.render-items.copy-derives */
+/** @hime5 schema-bindings.render-items.copy-derives */
 const COPY = ["Debug", "Clone", "Copy", "PartialEq", "Eq", "Hash"];
 
-/** @hime5 tarquelo.render-items.field-indent */
+/** @hime5 schema-bindings.render-items.field-indent */
 const FIELD = "    ";
 
-/** @hime5 tarquelo.render-items.variant-field-indent */
+/** @hime5 schema-bindings.render-items.variant-field-indent */
 const VARIANT_FIELD = "        ";
 
 const dataDerive =
@@ -57,29 +57,29 @@ const struct =
     ];
   };
 
-/** @hime5 tarquelo.render-items.laid */
+/** @hime5 schema-bindings.render-items.laid */
 interface Laid {
   readonly head: readonly string[];
   readonly name: string;
   readonly fields: readonly (readonly string[])[];
 }
 
-/** @hime5 tarquelo.render-items.struct-variant-width */
+/** @hime5 schema-bindings.render-items.struct-variant-width */
 const STRUCT_VARIANT_WIDTH = 35;
 
-/** @hime5 tarquelo.render-items.max-width */
+/** @hime5 schema-bindings.render-items.max-width */
 const MAX_WIDTH = 100;
 
-/** @hime5 tarquelo.render-items.one-line-punctuation */
+/** @hime5 schema-bindings.render-items.one-line-punctuation */
 const ONE_LINE_PUNCTUATION = " {  },".length;
 
-/** @hime5 tarquelo.render-items.single-line */
+/** @hime5 schema-bindings.render-items.single-line */
 const SINGLE_LINE = 1;
 
-/** @hime5 tarquelo.render-items.trailing-comma */
+/** @hime5 schema-bindings.render-items.trailing-comma */
 const TRAILING_COMMA = ",";
 
-/** @hime5 tarquelo.render-items.start */
+/** @hime5 schema-bindings.render-items.start */
 const START = 0;
 
 const withoutTrailingComma = (line: string): string => {

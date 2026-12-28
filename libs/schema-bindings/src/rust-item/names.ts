@@ -1,6 +1,6 @@
 import { Array, Boolean, Option, String, pipe } from "effect";
 
-/** @hime5 tarquelo.names.keywords */
+/** @hime5 schema-bindings.names.keywords */
 const KEYWORDS = new Set([
   "abstract",
   "as",
@@ -52,28 +52,28 @@ const KEYWORDS = new Set([
   "yield",
 ]);
 
-/** @hime5 tarquelo.names.lower-to-upper */
+/** @hime5 schema-bindings.names.lower-to-upper */
 const LOWER_TO_UPPER = /(?<before>[a-z0-9])(?<after>[A-Z])/gu;
 
-/** @hime5 tarquelo.names.acronym-end */
+/** @hime5 schema-bindings.names.acronym-end */
 const ACRONYM_END = /(?<acronym>[A-Z]+)(?<next>[A-Z][a-z])/gu;
 
-/** @hime5 tarquelo.names.separator */
+/** @hime5 schema-bindings.names.separator */
 const SEPARATOR = /[^A-Za-z0-9]+/u;
 
-/** @hime5 tarquelo.names.leading-digit */
+/** @hime5 schema-bindings.names.leading-digit */
 const LEADING_DIGIT = /^[0-9]/u;
 
-/** @hime5 tarquelo.names.screaming */
+/** @hime5 schema-bindings.names.screaming */
 const SCREAMING = /^[A-Z][A-Z0-9_]*$/u;
 
-/** @hime5 tarquelo.names.inner-upper */
+/** @hime5 schema-bindings.names.inner-upper */
 const INNER_UPPER = /(?<!^)(?<upper>[A-Z])/gu;
 
-/** @hime5 tarquelo.names.raw-prefix */
+/** @hime5 schema-bindings.names.raw-prefix */
 const RAW_PREFIX = "r#";
 
-/** @hime5 tarquelo.names.trailing-underscores */
+/** @hime5 schema-bindings.names.trailing-underscores */
 const TRAILING_UNDERSCORES = /_+$/u;
 
 const words = (value: string): readonly string[] =>
@@ -113,13 +113,13 @@ export const plainIdentifier = (identifier: string): string =>
     onFalse: () => identifier,
   });
 
-/** @hime5 tarquelo.names.unrawable */
+/** @hime5 schema-bindings.names.unrawable */
 const UNRAWABLE = new Set(["self", "super", "crate", "Self"]);
 
-/** @hime5 tarquelo.names.rust-identifier */
+/** @hime5 schema-bindings.names.rust-identifier */
 const RUST_IDENTIFIER = /^(?:_[A-Za-z0-9_]|[A-Za-z])[A-Za-z0-9_]*$/u;
 
-/** @hime5 tarquelo.names.generated-code-names */
+/** @hime5 schema-bindings.names.generated-code-names */
 const USED_BY_GENERATED_CODE = new Set([
   "BTreeMap",
   "Box",
@@ -146,10 +146,10 @@ export const isRustIdentifier = (name: string): boolean =>
 export const isTypeName = (name: string): boolean =>
   isRustIdentifier(name) && !USED_BY_GENERATED_CODE.has(name);
 
-/** @hime5 tarquelo.names.first-suffix */
+/** @hime5 schema-bindings.names.first-suffix */
 const FIRST_SUFFIX = 2;
 
-/** @hime5 tarquelo.names.next-step */
+/** @hime5 schema-bindings.names.next-step */
 const NEXT = 1;
 
 const orFallback =
@@ -216,7 +216,7 @@ const snakeVariant =
   (variant: string): string =>
     pipe(variant, String.replaceAll(INNER_UPPER, `${separator}$<upper>`), String.toLowerCase);
 
-/** @hime5 tarquelo.names.variant-rules */
+/** @hime5 schema-bindings.names.variant-rules */
 const VARIANT_RULES: readonly (readonly [string, (variant: string) => string])[] = [
   ["lowercase", String.toLowerCase],
   ["kebab-case", snakeVariant("-")],
@@ -229,7 +229,7 @@ const VARIANT_RULES: readonly (readonly [string, (variant: string) => string])[]
   ["UPPERCASE", String.toUpperCase],
 ];
 
-/** @hime5 tarquelo.names.renamed */
+/** @hime5 schema-bindings.names.renamed */
 export type Renamed = Readonly<{ variant: string; value: string }>;
 
 export const variantRule = (variants: readonly Renamed[]): Option.Option<string> =>

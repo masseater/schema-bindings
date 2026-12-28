@@ -16,11 +16,11 @@ import { declaredNames, refusalIn, render } from "#/render-rust/index.ts";
 import type { Rendering } from "#/render-rust/index.ts";
 import { itemOf } from "#/rust-item/index.ts";
 
-/** @hime5 tarquelo.rust-source.types */
+/** @hime5 schema-bindings.rust-source.types */
 type Types = Readonly<Record<string, Schema.Top>>;
 
 /**
- * @hime5 tarquelo.rust-source.definitions
+ * @hime5 schema-bindings.rust-source.definitions
  * @internal
  */
 export type Definitions = Readonly<{
@@ -30,10 +30,10 @@ export type Definitions = Readonly<{
   external?: Readonly<Record<string, string>> | undefined;
 }>;
 
-/** @hime5 tarquelo.rust-source.source */
+/** @hime5 schema-bindings.rust-source.source */
 type RustSource = Readonly<{ source: string; names: readonly string[] }>;
 
-/** @hime5 tarquelo.rust-source.named-by-export */
+/** @hime5 schema-bindings.rust-source.named-by-export */
 const NAMED_BY_EXPORT: readonly Predicate.Predicate<SchemaAST.AST>[] = [
   SchemaAST.isObjects,
   SchemaAST.isUnion,
@@ -52,7 +52,7 @@ const namedByExport: Predicate.Predicate<SchemaAST.AST> = (ast) =>
 const isGenerated: Predicate.Predicate<SchemaAST.AST> = (ast) =>
   namedByExport(ast) || Predicate.isString(SchemaAST.resolveIdentifier(ast));
 
-/** @hime5 tarquelo.rust-source.document */
+/** @hime5 schema-bindings.rust-source.document */
 interface Document {
   readonly references: SchemaRepresentation.References;
   readonly chosen: ReadonlySet<string>;

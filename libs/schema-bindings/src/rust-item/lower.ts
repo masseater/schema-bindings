@@ -7,13 +7,13 @@ import { fieldIdentifier, snakeCase } from "#/rust-item/names.ts";
 import { boxed, dictionary, json, list, named, optional, prim, tuple } from "#/rust-item/types.ts";
 import type { Field, Ty } from "#/rust-item/types.ts";
 
-/** @hime5 tarquelo.lower.representation */
+/** @hime5 schema-bindings.lower.representation */
 type Representation = SchemaRepresentation.Representation;
 
-/** @hime5 tarquelo.lower.lowered */
+/** @hime5 schema-bindings.lower.lowered */
 export type Lowered = Effect.Effect<Ty, UnsupportedSchema>;
 
-/** @hime5 tarquelo.lower.single */
+/** @hime5 schema-bindings.lower.single */
 const SINGLE = 1;
 
 const refuse =
@@ -30,7 +30,7 @@ const isUndefined = (representation: Representation): boolean =>
 const isAbsent = (representation: Representation): boolean =>
   isNull(representation) || isUndefined(representation);
 
-/** @hime5 tarquelo.lower.parts */
+/** @hime5 schema-bindings.lower.parts */
 export interface Parts {
   readonly members: readonly SchemaRepresentation.Representation[];
   readonly nullable: boolean;
@@ -72,12 +72,12 @@ const literal =
       Match.orElse(() => refuse(path)("bigint literals have no JSON form")),
     );
 
-/** @hime5 tarquelo.lower.lower */
+/** @hime5 schema-bindings.lower.lower */
 export type Lower = (
   path: string,
 ) => (representation: SchemaRepresentation.Representation) => Lowered;
 
-/** @hime5 tarquelo.lower.union-reason */
+/** @hime5 schema-bindings.lower.union-reason */
 const UNION_REASON =
   "only an identified union of string literals, or of structs sharing a literal tag, becomes a Rust enum";
 

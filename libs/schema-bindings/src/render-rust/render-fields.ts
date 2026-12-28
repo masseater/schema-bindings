@@ -6,7 +6,7 @@ import type { Field, Ty } from "#/rust-item/index.ts";
 
 import { attribute, docLines, escape, when } from "./rust-text.ts";
 
-/** @hime5 tarquelo.render-fields.field-style */
+/** @hime5 schema-bindings.render-fields.field-style */
 export interface FieldStyle {
   readonly specta: (field: Field) => Option.Option<Ty>;
   readonly keepsNull: (field: Field) => boolean;
@@ -15,10 +15,10 @@ export interface FieldStyle {
   readonly camel: boolean;
 }
 
-/** @hime5 tarquelo.render-fields.present */
+/** @hime5 schema-bindings.render-fields.present */
 const PRESENT = "present";
 
-/** @hime5 tarquelo.render-fields.present-lines */
+/** @hime5 schema-bindings.render-fields.present-lines */
 export const PRESENT_LINES: readonly string[] = [
   `fn ${PRESENT}<'de, D, T>(deserializer: D) -> Result<Option<T>, D::Error>`,
   "where",

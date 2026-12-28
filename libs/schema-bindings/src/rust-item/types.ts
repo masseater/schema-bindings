@@ -1,57 +1,57 @@
 import type { Option } from "effect";
 
-/** @hime5 tarquelo.types.prim */
+/** @hime5 schema-bindings.types.prim */
 export interface Prim {
   readonly _tag: "Prim";
   readonly name: string;
 }
 
-/** @hime5 tarquelo.types.json-type */
+/** @hime5 schema-bindings.types.json-type */
 export interface Json {
   readonly _tag: "Json";
 }
 
-/** @hime5 tarquelo.types.named */
+/** @hime5 schema-bindings.types.named */
 export interface Named {
   readonly _tag: "Named";
   readonly name: string;
 }
 
-/** @hime5 tarquelo.types.optional */
+/** @hime5 schema-bindings.types.optional */
 export interface Optional {
   readonly _tag: "Optional";
   readonly of: Ty;
 }
 
-/** @hime5 tarquelo.types.list */
+/** @hime5 schema-bindings.types.list */
 export interface List {
   readonly _tag: "List";
   readonly of: Ty;
 }
 
-/** @hime5 tarquelo.types.dictionary */
+/** @hime5 schema-bindings.types.dictionary */
 export interface Dictionary {
   readonly _tag: "Dictionary";
   readonly key: Ty;
   readonly value: Ty;
 }
 
-/** @hime5 tarquelo.types.tuple */
+/** @hime5 schema-bindings.types.tuple */
 export interface Tuple {
   readonly _tag: "Tuple";
   readonly items: readonly Ty[];
 }
 
-/** @hime5 tarquelo.types.boxed */
+/** @hime5 schema-bindings.types.boxed */
 export interface Boxed {
   readonly _tag: "Boxed";
   readonly of: Ty;
 }
 
-/** @hime5 tarquelo.types.ty */
+/** @hime5 schema-bindings.types.ty */
 export type Ty = Prim | Json | Named | Optional | List | Dictionary | Tuple | Boxed;
 
-/** @hime5 tarquelo.types.field */
+/** @hime5 schema-bindings.types.field */
 export interface Field {
   readonly rust: string;
   readonly key: string;
@@ -60,14 +60,14 @@ export interface Field {
   readonly doc: Option.Option<string>;
 }
 
-/** @hime5 tarquelo.types.variant */
+/** @hime5 schema-bindings.types.variant */
 export interface Variant {
   readonly value: string;
   readonly doc: Option.Option<string>;
   readonly fields: readonly Field[];
 }
 
-/** @hime5 tarquelo.types.struct */
+/** @hime5 schema-bindings.types.struct */
 export interface Struct {
   readonly _tag: "Struct";
   readonly name: string;
@@ -75,7 +75,7 @@ export interface Struct {
   readonly fields: readonly Field[];
 }
 
-/** @hime5 tarquelo.types.enumeration */
+/** @hime5 schema-bindings.types.enumeration */
 export interface Enumeration {
   readonly _tag: "Enumeration";
   readonly name: string;
@@ -83,7 +83,7 @@ export interface Enumeration {
   readonly values: readonly string[];
 }
 
-/** @hime5 tarquelo.types.tagged */
+/** @hime5 schema-bindings.types.tagged */
 export interface Tagged {
   readonly _tag: "Tagged";
   readonly name: string;
@@ -92,7 +92,7 @@ export interface Tagged {
   readonly variants: readonly Variant[];
 }
 
-/** @hime5 tarquelo.types.alias */
+/** @hime5 schema-bindings.types.alias */
 export interface Alias {
   readonly _tag: "Alias";
   readonly name: string;
@@ -100,10 +100,10 @@ export interface Alias {
   readonly ty: Ty;
 }
 
-/** @hime5 tarquelo.types.item */
+/** @hime5 schema-bindings.types.item */
 export type Item = Struct | Enumeration | Tagged | Alias;
 
-/** @hime5 tarquelo.types.constant */
+/** @hime5 schema-bindings.types.constant */
 export interface Constant {
   readonly name: string;
   readonly value: string | number | boolean;
@@ -111,7 +111,7 @@ export interface Constant {
 
 export const prim = (name: string): Ty => ({ _tag: "Prim", name });
 
-/** @hime5 tarquelo.types.json */
+/** @hime5 schema-bindings.types.json */
 export const json: Ty = { _tag: "Json" };
 
 export const named = (name: string): Ty => ({ _tag: "Named", name });

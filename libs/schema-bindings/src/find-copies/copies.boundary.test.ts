@@ -4,7 +4,7 @@ import { Array as Arr, Effect, FileSystem, Path, Record as Rec, pipe } from "eff
 
 import { copiesOf } from "./copies.ts";
 
-/** @hime5 tarquelo.test.copies.generated */
+/** @hime5 schema-bindings.test.copies.generated */
 const GENERATED = ["Note", "NOTE_ORIGIN"];
 
 const copiesIn = Effect.fn(function* copiesIn(files: Readonly<Record<string, string>>) {

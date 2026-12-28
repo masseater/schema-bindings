@@ -5,7 +5,7 @@ import { Command, Flag } from "effect/cli";
 
 import type { Output } from "#/generated-file/index.ts";
 
-/** @hime5 tarquelo.generates.files */
+/** @hime5 schema-bindings.generates.files */
 type Files = FileSystem.FileSystem | Path.Path;
 
 type Failure<Refused> =
@@ -13,7 +13,7 @@ type Failure<Refused> =
   | PlatformError.PlatformError
   | Refused;
 
-/** @hime5 tarquelo.generates.nothing */
+/** @hime5 schema-bindings.generates.nothing */
 const NOTHING = "";
 
 const headerOf = (name: string): string =>

@@ -1,25 +1,25 @@
 import { Array, Match, Option, Predicate, Schema, pipe } from "effect";
 import type { SchemaRepresentation } from "effect";
 
-/** @hime5 tarquelo.integer.is-int-check */
+/** @hime5 schema-bindings.integer.is-int-check */
 const IS_INT = "effect/schema/isInt";
 
-/** @hime5 tarquelo.integer.zero */
+/** @hime5 schema-bindings.integer.zero */
 const ZERO = 0;
 
-/** @hime5 tarquelo.integer.step */
+/** @hime5 schema-bindings.integer.step */
 const STEP = 1;
 
-/** @hime5 tarquelo.integer.u32-max */
+/** @hime5 schema-bindings.integer.u32-max */
 const U32_MAX = 4_294_967_295;
 
-/** @hime5 tarquelo.integer.i32-min */
+/** @hime5 schema-bindings.integer.i32-min */
 const I32_MIN = -2_147_483_648;
 
-/** @hime5 tarquelo.integer.i32-max */
+/** @hime5 schema-bindings.integer.i32-max */
 const I32_MAX = 2_147_483_647;
 
-/** @hime5 tarquelo.integer.bounds-payload */
+/** @hime5 schema-bindings.integer.bounds-payload */
 const BoundsPayload = Schema.Struct({
   minimum: Schema.optionalKey(Schema.Finite),
   maximum: Schema.optionalKey(Schema.Finite),
@@ -31,7 +31,7 @@ type Payload = typeof BoundsPayload.Type;
 
 const decodePayload = Schema.decodeUnknownOption(BoundsPayload);
 
-/** @hime5 tarquelo.integer.bounds */
+/** @hime5 schema-bindings.integer.bounds */
 type Bounds = Readonly<{ int: boolean; min: number; max: number }>;
 
 const filters = (

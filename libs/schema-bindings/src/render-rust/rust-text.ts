@@ -1,18 +1,18 @@
 import { Array, Boolean, Match, Option, String, pipe } from "effect";
 
-/** @hime5 tarquelo.rust-text.control-limit */
+/** @hime5 schema-bindings.rust-text.control-limit */
 const CONTROL_LIMIT = 0x20;
 
-/** @hime5 tarquelo.rust-text.hex-radix */
+/** @hime5 schema-bindings.rust-text.hex-radix */
 const HEX = 16;
 
-/** @hime5 tarquelo.rust-text.first-index */
+/** @hime5 schema-bindings.rust-text.first-index */
 const FIRST = 0;
 
-/** @hime5 tarquelo.rust-text.line-break */
+/** @hime5 schema-bindings.rust-text.line-break */
 const LINE_BREAK = /\r\n|\r|\n/u;
 
-/** @hime5 tarquelo.rust-text.path-separator */
+/** @hime5 schema-bindings.rust-text.path-separator */
 export const PATH_SEPARATOR = "::";
 
 const { raw } = globalThis.String;
@@ -68,20 +68,20 @@ const escapeChar = (char: string): string =>
 export const escape = (value: string): string =>
   pipe(Array.fromIterable(value), Array.map(escapeChar), Array.join(""));
 
-/** @hime5 tarquelo.rust-text.attribute */
+/** @hime5 schema-bindings.rust-text.attribute */
 export interface Attribute {
   readonly name: string;
   readonly parts: readonly string[];
   readonly indent: string;
 }
 
-/** @hime5 tarquelo.rust-text.attribute-width */
+/** @hime5 schema-bindings.rust-text.attribute-width */
 const ATTRIBUTE_WIDTH = 70;
 
-/** @hime5 tarquelo.rust-text.single-part */
+/** @hime5 schema-bindings.rust-text.single-part */
 const SINGLE_PART = 1;
 
-/** @hime5 tarquelo.rust-text.nested-indent */
+/** @hime5 schema-bindings.rust-text.nested-indent */
 const NESTED_INDENT = "    ";
 
 export const attribute = ({ name, parts, indent }: Attribute): readonly string[] => {

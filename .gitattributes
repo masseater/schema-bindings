@@ -1,0 +1,3 @@
+**/generated/** linguist-generated
+pnpm-lock.yaml linguist-generated
+**/protocol.rs linguist-generated

@@ -1,0 +1,36 @@
+{
+  "name": "schema-bindings-repository",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Repository of @r_masseater/schema-bindings, which writes the Rust and C# types of Effect Schema definitions.",
+  "author": {
+    "name": "masseater",
+    "url": "https://github.com/masseater"
+  },
+  "type": "module",
+  "scripts": {
+    "prepare": "vp config && msch --prepare"
+  },
+  "devDependencies": {
+    "@effect/tsgo": "catalog:stack",
+    "@r_masseater/msch": "catalog:",
+    "@types/node": "catalog:",
+    "effect": "catalog:stack",
+    "fallow": "catalog:stack",
+    "fallow-type-aware": "catalog:stack",
+    "oxlint-tsgolint": "catalog:",
+    "tsrs": "catalog:stack",
+    "typescript": "catalog:stack",
+    "vite-plus": "catalog:stack"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.30.1",
+      "onFail": "download"
+    }
+  },
+  "engines": {
+    "node": "26.15.1"
+  }
+}

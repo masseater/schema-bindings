@@ -14,11 +14,11 @@ import {
 
 import { UnsupportedSchema, renamed } from "#/refuse-schema/index.ts";
 
-/** @hime5 tarquelo.csharp-source.constant */
+/** @hime5 schema-bindings.csharp-source.constant */
 type Constant = boolean | number | string;
 
 /**
- * @hime5 tarquelo.csharp-source.definitions
+ * @hime5 schema-bindings.csharp-source.definitions
  * @internal
  */
 export type Definitions = Readonly<{
@@ -29,31 +29,31 @@ export type Definitions = Readonly<{
   declarations?: ((nameOf: (type: string) => string) => readonly string[]) | undefined;
 }>;
 
-/** @hime5 tarquelo.csharp-source.json-schema */
+/** @hime5 schema-bindings.csharp-source.json-schema */
 type JsonSchema = Readonly<Record<string, unknown>>;
 
-/** @hime5 tarquelo.csharp-source.json-schema-dialect */
+/** @hime5 schema-bindings.csharp-source.json-schema-dialect */
 const JSON_SCHEMA_DIALECT = "https://json-schema.org/draft/2020-12/schema";
 
-/** @hime5 tarquelo.csharp-source.root */
+/** @hime5 schema-bindings.csharp-source.root */
 const ROOT = "ProtocolRoots";
 
-/** @hime5 tarquelo.csharp-source.definition-prefix */
+/** @hime5 schema-bindings.csharp-source.definition-prefix */
 const DEFINITION_PREFIX = "#/$defs/";
 
-/** @hime5 tarquelo.csharp-source.indent */
+/** @hime5 schema-bindings.csharp-source.indent */
 const INDENT = "    ";
 
-/** @hime5 tarquelo.csharp-source.largest-int */
+/** @hime5 schema-bindings.csharp-source.largest-int */
 const LARGEST_INT = 2_147_483_647;
 
-/** @hime5 tarquelo.csharp-source.long-limit */
+/** @hime5 schema-bindings.csharp-source.long-limit */
 const LONG_LIMIT = 9_223_372_036_854_775_808;
 
-/** @hime5 tarquelo.csharp-source.reference */
+/** @hime5 schema-bindings.csharp-source.reference */
 const Reference = Schema.Struct({ $ref: Schema.String });
 
-/** @hime5 tarquelo.csharp-source.unnamed */
+/** @hime5 schema-bindings.csharp-source.unnamed */
 const Unnamed = Schema.Struct({
   type: Schema.Literals(["array", "boolean", "integer", "null", "number", "string"]),
   enum: Schema.optionalKey(Schema.Never),
@@ -69,13 +69,13 @@ const targetOf = (schema: JsonSchema): Option.Option<string> =>
     Option.map(({ $ref }) => pipe($ref, Str.replace(DEFINITION_PREFIX, ""))),
   );
 
-/** @hime5 tarquelo.csharp-source.definitions-of */
+/** @hime5 schema-bindings.csharp-source.definitions-of */
 type Named = Readonly<{
   $defs: Readonly<Record<string, JsonSchema>>;
   names: Readonly<Record<string, string>>;
 }>;
 
-/** @hime5 tarquelo.csharp-source.documented */
+/** @hime5 schema-bindings.csharp-source.documented */
 interface Documented {
   readonly definitions: Readonly<Record<string, JsonSchema>>;
   readonly roots: readonly (readonly [string, JsonSchema])[];

@@ -3,7 +3,7 @@ import type { Effect, FileSystem, Path, PlatformError } from "effect";
 
 type Finding = Parameters<typeof reportFindings>[0]["findings"][number];
 
-/** @hime5 tarquelo.output.generated */
+/** @hime5 schema-bindings.output.generated */
 type Generated = Readonly<{
   source: string;
   copies: (

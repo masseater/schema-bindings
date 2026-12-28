@@ -6,19 +6,19 @@ import { descriptionOf, field, lower, partsOf } from "#/rust-item/lower.ts";
 import { distinct } from "#/rust-item/names.ts";
 import type { Field, Item, Variant } from "#/rust-item/types.ts";
 
-/** @hime5 tarquelo.items.representation */
+/** @hime5 schema-bindings.items.representation */
 type Representation = SchemaRepresentation.Representation;
 
-/** @hime5 tarquelo.items.objects */
+/** @hime5 schema-bindings.items.objects */
 type Objects = SchemaRepresentation.Objects;
 
-/** @hime5 tarquelo.items.built */
+/** @hime5 schema-bindings.items.built */
 type Built = Effect.Effect<Item, UnsupportedSchema>;
 
-/** @hime5 tarquelo.items.entry */
+/** @hime5 schema-bindings.items.entry */
 type Entry = readonly [string, SchemaRepresentation.Representation];
 
-/** @hime5 tarquelo.items.min-variants */
+/** @hime5 schema-bindings.items.min-variants */
 const MIN_VARIANTS = 2;
 
 const resolve =

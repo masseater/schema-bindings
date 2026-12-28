@@ -5,7 +5,7 @@ import type { Constant } from "#/rust-item/index.ts";
 
 import { escape } from "./rust-text.ts";
 
-/** @hime5 tarquelo.constants.i64-limit */
+/** @hime5 schema-bindings.constants.i64-limit */
 const I64_LIMIT = 9_223_372_036_854_775_808;
 
 export const constantName = ({ name }: Constant): string => screamingSnakeCase(name);

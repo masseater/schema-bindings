@@ -1,6 +1,6 @@
 ---
 name: generate-shared-types
-description: Use when TypeScript exchanges JSON with Rust or C# and the other side needs types or constants that match Effect Schema definitions, for example a Tauri app and its web view, a Unity or .NET plugin that talks to a Node.js process, or a protocol shared between them; when generated code must be kept up to date by a check in CI; or when Rust code declares by hand a type that the schemas already define. Covers generates, rust and csharp from @r_masseater/tarquelo.
+description: Use when TypeScript exchanges JSON with Rust or C# and the other side needs types or constants that match Effect Schema definitions, for example a Tauri app and its web view, a Unity or .NET plugin that talks to a Node.js process, or a protocol shared between them; when generated code must be kept up to date by a check in CI; or when Rust code declares by hand a type that the schemas already define. Covers generates, rust and csharp from @r_masseater/schema-bindings.
 ---
 
 # generate-shared-types
@@ -10,7 +10,7 @@ Write the shared types once as Effect Schema. `generates` makes a command that w
 ## Setup
 
 ```sh
-vp add -D @r_masseater/tarquelo @r_masseater/node-repo @r_masseater/quinvaro effect
+vp add -D @r_masseater/schema-bindings @r_masseater/node-repo @r_masseater/quinvaro effect
 vp add -D @vscode/tree-sitter-wasm
 vp add -D quicktype-core
 ```
@@ -18,7 +18,7 @@ vp add -D quicktype-core
 Rust needs `@vscode/tree-sitter-wasm`, and C# needs `quicktype-core`. The Rust crate needs `serde` with the `derive` feature, and `serde_json` when a schema uses `Schema.Unknown` or another JSON value. Turn on the `float_roundtrip` feature of `serde_json` when a fraction must come back exactly: without it, about one in ten ordinary fractions is read one step off in its last digit.
 
 ```ts
-import { rust, generates } from "@r_masseater/tarquelo";
+import { rust, generates } from "@r_masseater/schema-bindings";
 import { Schema } from "effect";
 
 const Kind = Schema.Literals(["note", "reply"]).annotate({ identifier: "Kind" });
@@ -90,7 +90,7 @@ A `description` annotation becomes a doc comment. Rust keywords and awkward keys
 ### Write C# files
 
 ```ts
-import { csharp } from "@r_masseater/tarquelo";
+import { csharp } from "@r_masseater/schema-bindings";
 import { Schema } from "effect";
 
 const State = Schema.Struct({ hp: Schema.Int }).annotate({ identifier: "State" });

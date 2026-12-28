@@ -3,13 +3,13 @@ import { Effect, Schema } from "effect";
 
 import { rust } from "./rust.ts";
 
-/** @hime5 tarquelo.test.generate-shared-types.kind */
+/** @hime5 schema-bindings.test.generate-shared-types.kind */
 const Kind = Schema.Literals(["note", "reply"]).annotate({ identifier: "Kind" });
 
-/** @hime5 tarquelo.test.generate-shared-types.author */
+/** @hime5 schema-bindings.test.generate-shared-types.author */
 const Author = Schema.Struct({ displayName: Schema.String });
 
-/** @hime5 tarquelo.test.generate-shared-types.solutions */
+/** @hime5 schema-bindings.test.generate-shared-types.solutions */
 const MESSAGE_SOLUTIONS = {
   correct: {
     Message: Schema.Struct({

@@ -3,15 +3,15 @@ import { Effect, Record as Rec, Schema, String as Str } from "effect";
 
 import { csharpSource } from "./csharp-source.ts";
 
-/** @hime5 tarquelo.test.csharp-source.header */
+/** @hime5 schema-bindings.test.csharp-source.header */
 const HEADER = "// test";
 
-/** @hime5 tarquelo.test.csharp-source.point */
+/** @hime5 schema-bindings.test.csharp-source.point */
 const Point = Schema.Struct({ x: Schema.Finite, label: Schema.String }).annotate({
   identifier: "Point",
 });
 
-/** @hime5 tarquelo.test.csharp-source.moved */
+/** @hime5 schema-bindings.test.csharp-source.moved */
 const Moved = Schema.Struct({ by: Schema.Finite }).annotate({ identifier: "Point" });
 
 it.effect("a struct becomes a class with its name in the namespace", () =>
@@ -73,7 +73,7 @@ it.effect("a type that would have no name in C# is refused", () =>
   }),
 );
 
-/** @hime5 tarquelo.test.csharp-source.clashes */
+/** @hime5 schema-bindings.test.csharp-source.clashes */
 const clashes: Readonly<Record<string, Parameters<typeof csharpSource>[1]["types"]>> = {
   "a key that another schema has as its identifier": { Point: Schema.Struct({}), Origin: Point },
   "two schemas with one identifier": { Origin: Point, Other: Moved },

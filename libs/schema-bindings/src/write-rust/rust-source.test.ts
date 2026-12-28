@@ -7,7 +7,7 @@ import { rustSource } from "./rust-source.ts";
 
 type Definitions = Parameters<typeof rustSource>[1];
 
-/** @hime5 tarquelo.test.rust.header */
+/** @hime5 schema-bindings.test.rust.header */
 const HEADER = "// test";
 
 const rustWith =
@@ -20,7 +20,7 @@ const rustWith =
 
 const rust = rustWith([]);
 
-/** @hime5 tarquelo.test.rust.minimum */
+/** @hime5 schema-bindings.test.rust.minimum */
 const MINIMUM = 0;
 
 it.effect("a struct renames camelCase keys and keeps keyword fields valid", () =>

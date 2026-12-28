@@ -11,7 +11,7 @@ import type { Field, Item, Ty } from "#/rust-item/index.ts";
 
 import { PATH_SEPARATOR, shortName, when } from "./rust-text.ts";
 
-/** @hime5 tarquelo.render.specta-type */
+/** @hime5 schema-bindings.render.specta-type */
 const SPECTA_TYPE = "specta::Type";
 
 const isFloat = (ty: Ty): boolean => Predicate.isTagged(ty, "Prim") && ty.name === "f64";

@@ -8,19 +8,19 @@ import { rust } from "#/write-rust/index.ts";
 
 import { generates } from "./generates.ts";
 
-/** @hime5 tarquelo.test.generates.point */
+/** @hime5 schema-bindings.test.generates.point */
 const Point = Schema.Struct({ x: Schema.Finite }).annotate({ identifier: "Point" });
 
-/** @hime5 tarquelo.test.generates.outcome */
+/** @hime5 schema-bindings.test.generates.outcome */
 type Outcome = "failed" | "passed";
 
-/** @hime5 tarquelo.test.generates.command */
+/** @hime5 schema-bindings.test.generates.command */
 type Generated = Readonly<{
   file: string;
   run: (...args: readonly string[]) => Effect.Effect<Outcome, never, Command.Environment>;
 }>;
 
-/** @hime5 tarquelo.test.generates.generated-in-temporary-directory */
+/** @hime5 schema-bindings.test.generates.generated-in-temporary-directory */
 const temporary: Effect.Effect<
   Generated,
   PlatformError.PlatformError,

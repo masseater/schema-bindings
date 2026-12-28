@@ -5,7 +5,7 @@ import type { Renamed, Enumeration } from "#/rust-item/index.ts";
 
 import { attribute, docLines, escape } from "./rust-text.ts";
 
-/** @hime5 tarquelo.render-enum.variant-naming */
+/** @hime5 schema-bindings.render-enum.variant-naming */
 export interface VariantNaming {
   readonly renameAll: readonly string[];
   readonly perVariant: (value: string) => readonly string[];
@@ -47,7 +47,7 @@ export const variantNaming = (variants: readonly Renamed[]): VariantNaming => {
   };
 };
 
-/** @hime5 tarquelo.render-enum.match-arm-indent */
+/** @hime5 schema-bindings.render-enum.match-arm-indent */
 const ARM = "            ";
 
 const asStr = (variants: readonly Renamed[]): readonly string[] => [

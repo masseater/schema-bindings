@@ -7,7 +7,7 @@ import { rustSource } from "./rust-source.ts";
 
 type Definitions = Parameters<typeof rustSource>[1];
 
-/** @hime5 tarquelo.test.rust-refusals.header */
+/** @hime5 schema-bindings.test.rust-refusals.header */
 const HEADER = "// test";
 
 const rust = (types: Definitions["types"]): ReturnType<typeof rustSource> =>
@@ -18,10 +18,10 @@ const failure = (
 ): Effect.Effect<UnsupportedSchema, Effect.Success<ReturnType<typeof rust>>> =>
   Effect.flip(rust(types));
 
-/** @hime5 tarquelo.test.rust-refusals.one */
+/** @hime5 schema-bindings.test.rust-refusals.one */
 const ONE = 1;
 
-/** @hime5 tarquelo.test.rust-refusals.two */
+/** @hime5 schema-bindings.test.rust-refusals.two */
 const TWO = 2;
 
 it.effect("an anonymous nested struct is refused with its path", () =>

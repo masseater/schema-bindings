@@ -1,6 +1,6 @@
 import type { Constant, Item } from "#/rust-item/index.ts";
 
-/** @hime5 tarquelo.rendering.rendering */
+/** @hime5 schema-bindings.rendering.rendering */
 export interface Rendering {
   readonly header: string;
   readonly derive: readonly string[];

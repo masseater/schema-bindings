@@ -7,7 +7,7 @@ import { rustSource } from "./rust-source.ts";
 
 type Definitions = Parameters<typeof rustSource>[1];
 
-/** @hime5 tarquelo.test.rust-rendering.header */
+/** @hime5 schema-bindings.test.rust-rendering.header */
 const HEADER = "// test";
 
 const rustWith =

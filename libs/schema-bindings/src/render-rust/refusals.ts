@@ -11,13 +11,13 @@ import type { Constant, Item, Ty } from "#/rust-item/index.ts";
 
 import { shortName } from "./rust-text.ts";
 
-/** @hime5 tarquelo.refusals.refused */
+/** @hime5 schema-bindings.refusals.refused */
 type Refused = Readonly<{ path: string; reason: string }>;
 
-/** @hime5 tarquelo.refusals.integers */
+/** @hime5 schema-bindings.refusals.integers */
 const INTEGERS = new Set(["i32", "i64", "u32", "u64"]);
 
-/** @hime5 tarquelo.refusals.text */
+/** @hime5 schema-bindings.refusals.text */
 const TEXT = "String";
 
 const nameOf = ({ name }: Readonly<{ name: string }>): string => name;
@@ -75,7 +75,7 @@ const endlessAliases = ({ items, imported }: Rendering): readonly Refused[] => {
   );
 };
 
-/** @hime5 tarquelo.refusals.key-name */
+/** @hime5 schema-bindings.refusals.key-name */
 type KeyName = (key: Ty) => string;
 
 const keyNameIn = (items: readonly Item[]): KeyName => {

@@ -5,21 +5,21 @@ import { rustSource } from "./rust-source.ts";
 
 type Definitions = Parameters<typeof rustSource>[1];
 
-/** @hime5 tarquelo.test.rust-uncompilable.refusal */
+/** @hime5 schema-bindings.test.rust-uncompilable.refusal */
 type Refusal = Readonly<{ definitions: Definitions; path: string; reason: string }>;
 
-/** @hime5 tarquelo.test.uncompilable.nested-type */
+/** @hime5 schema-bindings.test.uncompilable.nested-type */
 type NestedType = readonly NestedType[];
 
-/** @hime5 tarquelo.test.rust-uncompilable.nested */
+/** @hime5 schema-bindings.test.rust-uncompilable.nested */
 const Nested = Schema.Array(Schema.suspend((): Schema.Codec<NestedType> => Nested)).annotate({
   identifier: "Nested",
 });
 
-/** @hime5 tarquelo.test.rust-uncompilable.line */
+/** @hime5 schema-bindings.test.rust-uncompilable.line */
 const Line = Schema.Struct({ kind: Schema.optionalKey(Schema.Literal("line")) });
 
-/** @hime5 tarquelo.test.rust-uncompilable.numbered */
+/** @hime5 schema-bindings.test.rust-uncompilable.numbered */
 const Numbered = Schema.Struct({ byRow: Schema.Record(Schema.Int, Schema.String) }).annotate({
   identifier: "Numbered",
 });
@@ -28,10 +28,10 @@ const named = (identifier: string): Definitions => ({
   types: { Entry: Schema.Struct({ text: Schema.String }).annotate({ identifier }) },
 });
 
-/** @hime5 tarquelo.test.rust-uncompilable.name-reason */
+/** @hime5 schema-bindings.test.rust-uncompilable.name-reason */
 const NAME = "the identifier is not a name that a type can have in the generated Rust";
 
-/** @hime5 tarquelo.test.rust-uncompilable.refusals */
+/** @hime5 schema-bindings.test.rust-uncompilable.refusals */
 const refusals: Readonly<Record<string, Refusal>> = {
   "an optional tuple element": {
     definitions: {
