@@ -20,7 +20,7 @@ catalog:
   "@types/node": 26.6.12
   "@vscode/tree-sitter-wasm": 0.3.1
   publint: 0.3.25
-  quicktype-core: 26.1.1
+  quicktype-core: 27.0.0
   vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
 catalogs:
   stack:
