@@ -53,6 +53,9 @@ const LONG_LIMIT = 9_223_372_036_854_775_808;
 /** @hime5 schema-bindings.csharp-source.reference */
 const Reference = Schema.Struct({ $ref: Schema.String });
 
+/** @hime5 schema-bindings.csharp-source.csharp-version */
+const CSHARP_VERSION = "8";
+
 /** @hime5 schema-bindings.csharp-source.unnamed */
 const Unnamed = Schema.Struct({
   type: Schema.Literals(["array", "boolean", "integer", "null", "number", "string"]),
@@ -191,7 +194,14 @@ const typeLines = Effect.fn(function* typeLines(
     quicktype({
       inputData,
       lang: "csharp",
-      rendererOptions: { framework: json, namespace, "array-type": "array", features: "complete" },
+      rendererOptions: {
+        framework: json,
+        namespace,
+        "array-type": "array",
+        features: "complete",
+        "csharp-version": CSHARP_VERSION,
+        "use-records": false,
+      },
     }),
   );
   return lines;
