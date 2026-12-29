@@ -38,6 +38,9 @@ const JSON_SCHEMA_DIALECT = "https://json-schema.org/draft/2020-12/schema";
 /** @hime5 schema-bindings.csharp-source.root */
 const ROOT = "ProtocolRoots";
 
+/** @hime5 schema-bindings.csharp-source.csharp-version */
+const CSHARP_VERSION = "8";
+
 /** @hime5 schema-bindings.csharp-source.definition-prefix */
 const DEFINITION_PREFIX = "#/$defs/";
 
@@ -52,9 +55,6 @@ const LONG_LIMIT = 9_223_372_036_854_775_808;
 
 /** @hime5 schema-bindings.csharp-source.reference */
 const Reference = Schema.Struct({ $ref: Schema.String });
-
-/** @hime5 schema-bindings.csharp-source.csharp-version */
-const CSHARP_VERSION = "8";
 
 /** @hime5 schema-bindings.csharp-source.unnamed */
 const Unnamed = Schema.Struct({
@@ -195,12 +195,11 @@ const typeLines = Effect.fn(function* typeLines(
       inputData,
       lang: "csharp",
       rendererOptions: {
+        "csharp-version": CSHARP_VERSION,
         framework: json,
         namespace,
         "array-type": "array",
         features: "complete",
-        "csharp-version": CSHARP_VERSION,
-        "use-records": false,
       },
     }),
   );
