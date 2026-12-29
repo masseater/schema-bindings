@@ -23,7 +23,7 @@ it.effect("a struct becomes a class with its name in the namespace", () =>
     });
 
     expect(source).toSatisfy(Str.startsWith(HEADER));
-    expect(source).toContain("namespace Sample.Protocol");
+    expect(source).toContain("namespace Sample.Protocol\n{");
     expect(source).toMatch(/public partial class Point\b/u);
     expect(source).toContain("Label");
   }),

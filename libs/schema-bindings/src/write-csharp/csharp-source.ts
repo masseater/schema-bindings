@@ -38,6 +38,9 @@ const JSON_SCHEMA_DIALECT = "https://json-schema.org/draft/2020-12/schema";
 /** @hime5 schema-bindings.csharp-source.root */
 const ROOT = "ProtocolRoots";
 
+/** @hime5 schema-bindings.csharp-source.csharp-version */
+const CSHARP_VERSION = "8";
+
 /** @hime5 schema-bindings.csharp-source.definition-prefix */
 const DEFINITION_PREFIX = "#/$defs/";
 
@@ -191,7 +194,13 @@ const typeLines = Effect.fn(function* typeLines(
     quicktype({
       inputData,
       lang: "csharp",
-      rendererOptions: { framework: json, namespace, "array-type": "array", features: "complete" },
+      rendererOptions: {
+        "csharp-version": CSHARP_VERSION,
+        framework: json,
+        namespace,
+        "array-type": "array",
+        features: "complete",
+      },
     }),
   );
   return lines;
