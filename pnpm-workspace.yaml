@@ -18,8 +18,8 @@ catalog:
   "@effect/platform-node": 4.2.3
   "@effect/vitest": 4.2.3
   "@r_masseater/msch": 0.230.0
-  "@r_masseater/node-repo": 0.21.5
-  "@r_masseater/quinvaro": 0.5.7
+  "@r_masseater/node-repo": 0.21.6
+  "@r_masseater/quinvaro": 0.5.8
   "@types/node": 26.6.12
   "@vscode/tree-sitter-wasm": 0.3.1
   publint: 0.3.25
