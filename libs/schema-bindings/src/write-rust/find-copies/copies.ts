@@ -24,33 +24,32 @@ const siblingsOf = Effect.fn(function* siblingsOf(output: string) {
 });
 
 /** @internal */
-export const copiesOf = (
+export const copiesOf: (
   output: string,
   generated: readonly string[],
-): Effect.Effect<
+) => Effect.Effect<
   readonly Finding[],
   PlatformError.PlatformError,
   FileSystem.FileSystem | Path.Path
-> =>
-  Effect.gen(function* copies() {
-    const fileSystem = yield* FileSystem.FileSystem;
-    const files = yield* siblingsOf(output);
-    const found = yield* Effect.forEach(
-      files,
-      (file) =>
-        fileSystem.readFileString(file).pipe(
-          Effect.flatMap(rustDeclarations),
-          Effect.map(Arr.filter(({ name }) => pipe(generated, Arr.contains(name)))),
-          Effect.map(
-            Arr.map(({ name, line }) => ({
-              rule: "hand-written-copy",
-              file,
-              line,
-              message: `${name} is generated. Import it from the generated file and declare it nowhere else.`,
-            })),
-          ),
+> = Effect.fn(function* copiesOf(output, generated) {
+  const fileSystem = yield* FileSystem.FileSystem;
+  const files = yield* siblingsOf(output);
+  const found = yield* Effect.forEach(
+    files,
+    (file) =>
+      fileSystem.readFileString(file).pipe(
+        Effect.flatMap(rustDeclarations),
+        Effect.map(Arr.filter(({ name }) => pipe(generated, Arr.contains(name)))),
+        Effect.map(
+          Arr.map(({ name, line }) => ({
+            rule: "hand-written-copy",
+            file,
+            line,
+            message: `${name} is generated. Import it from the generated file and declare it nowhere else.`,
+          })),
         ),
-      { concurrency: 1 },
-    );
-    return Arr.flatten(found);
-  });
+      ),
+    { concurrency: 1 },
+  );
+  return Arr.flatten(found);
+});

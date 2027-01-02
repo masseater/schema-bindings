@@ -2,18 +2,12 @@ import { Array, Effect, Match, Option, Predicate, pipe } from "effect";
 import type { SchemaRepresentation } from "effect";
 
 import type { UnsupportedSchema } from "#/refuse-schema/index.ts";
-import { descriptionOf, field, lower, partsOf } from "#/rust-item/lower.ts";
-import { distinct } from "#/rust-item/names.ts";
-import type { Field, Item, Variant } from "#/rust-item/types.ts";
-
-/** @hime5 schema-bindings.items.representation */
-type Representation = SchemaRepresentation.Representation;
-
-/** @hime5 schema-bindings.items.objects */
-type Objects = SchemaRepresentation.Objects;
+import { descriptionOf, field, lower, partsOf } from "#/write-rust/rust-item/lower.ts";
+import { distinct } from "#/write-rust/rust-item/names.ts";
+import type { Field, RustItem, Variant } from "#/write-rust/rust-item/types.ts";
 
 /** @hime5 schema-bindings.items.built */
-type Built = Effect.Effect<Item, UnsupportedSchema>;
+type Built = Effect.Effect<RustItem, UnsupportedSchema>;
 
 /** @hime5 schema-bindings.items.entry */
 type Entry = readonly [string, SchemaRepresentation.Representation];
@@ -23,7 +17,7 @@ const MIN_VARIANTS = 2;
 
 const resolve =
   (references: SchemaRepresentation.References) =>
-  (representation: Representation): Representation =>
+  (representation: SchemaRepresentation.Representation): SchemaRepresentation.Representation =>
     Match.value(representation).pipe(
       Match.tag("Reference", ({ $ref }) =>
         pipe(
@@ -34,20 +28,24 @@ const resolve =
       Match.orElse(() => representation),
     );
 
-const stringLiteral = (representation: Representation): Option.Option<string> =>
+const stringLiteral = (
+  representation: SchemaRepresentation.Representation,
+): Option.Option<string> =>
   Match.value(representation).pipe(
     Match.tag("Literal", ({ literal }) => Option.liftPredicate(literal, Predicate.isString)),
     Match.orElse(() => Option.none<string>()),
   );
 
-const asObjects = (representation: Representation): Option.Option<Objects> =>
+const asObjects = (
+  representation: SchemaRepresentation.Representation,
+): Option.Option<SchemaRepresentation.Objects> =>
   Match.value(representation).pipe(
     Match.tag("Objects", (objects) =>
       Option.liftPredicate(objects, ({ indexSignatures }) =>
         Array.isReadonlyArrayEmpty(indexSignatures),
       ),
     ),
-    Match.orElse(() => Option.none<Objects>()),
+    Match.orElse(() => Option.none<SchemaRepresentation.Objects>()),
   );
 
 const allSome = <Value>(
@@ -59,7 +57,7 @@ const allSome = <Value>(
 
 const tagValue =
   (key: string) =>
-  (objects: Objects): Option.Option<string> =>
+  (objects: SchemaRepresentation.Objects): Option.Option<string> =>
     pipe(
       objects.propertySignatures,
       Array.findFirst(({ name, isOptional }) => name === key && !isOptional),
@@ -67,7 +65,7 @@ const tagValue =
     );
 
 const distinctTags =
-  (members: readonly Objects[]) =>
+  (members: readonly SchemaRepresentation.Objects[]) =>
   (key: string): boolean => {
     const tags = pipe(members, Array.map(tagValue(key)));
     return pipe(
@@ -76,7 +74,7 @@ const distinctTags =
     );
   };
 
-const discriminator = (members: readonly Objects[]): Option.Option<string> =>
+const discriminator = (members: readonly SchemaRepresentation.Objects[]): Option.Option<string> =>
   pipe(
     Array.head(members),
     Option.filter(() => members.length >= MIN_VARIANTS),
@@ -104,7 +102,7 @@ const withDistinctNames = (fields: readonly Field[]): readonly Field[] => {
 
 const fieldsOf =
   (path: string, skip: Option.Option<string>) =>
-  (objects: Objects): Effect.Effect<readonly Field[], UnsupportedSchema> =>
+  (objects: SchemaRepresentation.Objects): Effect.Effect<readonly Field[], UnsupportedSchema> =>
     pipe(
       objects.propertySignatures,
       Array.filter(({ name }) => !Option.contains(skip, name)),
@@ -114,7 +112,7 @@ const fieldsOf =
 
 const variantOf =
   (path: string, tag: string) =>
-  (member: Objects): Effect.Effect<Variant, UnsupportedSchema> =>
+  (member: SchemaRepresentation.Objects): Effect.Effect<Variant, UnsupportedSchema> =>
     pipe(
       fieldsOf(path, Option.some(tag))(member),
       Effect.map((fields) => ({
@@ -135,14 +133,14 @@ const alias = ([name, representation]: Entry): Built =>
 
 const tagged =
   ([name, representation]: Entry) =>
-  (members: readonly Objects[]): Option.Option<Built> =>
+  (members: readonly SchemaRepresentation.Objects[]): Option.Option<Built> =>
     pipe(
       discriminator(members),
       Option.map((tag) =>
         pipe(
           members,
           (items) => Effect.forEach(items, variantOf(name, tag), { concurrency: 1 }),
-          Effect.map((variants): Item => ({
+          Effect.map((variants): RustItem => ({
             _tag: "Tagged",
             name,
             doc: descriptionOf(representation),
@@ -160,7 +158,7 @@ const enumeration =
       allSome(values),
       Option.filter(Array.isReadonlyArrayNonEmpty),
       Option.map((literals) =>
-        Effect.succeed<Item>({
+        Effect.succeed<RustItem>({
           _tag: "Enumeration",
           name,
           doc: descriptionOf(representation),
@@ -207,7 +205,7 @@ const structItem = (entry: Entry): Built => {
       onSome: (objects) =>
         pipe(
           fieldsOf(name, Option.none())(objects),
-          Effect.map((fields): Item => ({
+          Effect.map((fields): RustItem => ({
             _tag: "Struct",
             name,
             doc: descriptionOf(representation),
@@ -222,7 +220,7 @@ export const itemOf =
   (references: SchemaRepresentation.References) =>
   (
     entry: readonly [string, SchemaRepresentation.Representation],
-  ): Effect.Effect<Item, UnsupportedSchema> => {
+  ): Effect.Effect<RustItem, UnsupportedSchema> => {
     const [, representation] = entry;
     return Match.value(representation).pipe(
       Match.tag("Union", () => unionItem(references)(entry)),

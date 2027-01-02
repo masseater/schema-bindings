@@ -1,7 +1,7 @@
 import { Array, Boolean, Option, pipe } from "effect";
 
-import { distinct, variantIdentifier, variantRule } from "#/rust-item/index.ts";
-import type { Renamed, Enumeration } from "#/rust-item/index.ts";
+import { distinct, variantIdentifier, variantRule } from "#/write-rust/rust-item/index.ts";
+import type { Renamed, Enumeration } from "#/write-rust/rust-item/index.ts";
 
 import { attribute, docLines, escape } from "./rust-text.ts";
 

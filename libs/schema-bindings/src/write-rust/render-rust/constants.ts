@@ -1,7 +1,7 @@
 import { Match, Predicate } from "effect";
 
-import { screamingSnakeCase } from "#/rust-item/index.ts";
-import type { Constant } from "#/rust-item/index.ts";
+import { screamingSnakeCase } from "#/write-rust/rust-item/index.ts";
+import type { Constant } from "#/write-rust/rust-item/index.ts";
 
 import { escape } from "./rust-text.ts";
 

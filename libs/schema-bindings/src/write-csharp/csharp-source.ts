@@ -163,7 +163,18 @@ const namedOf = (types: Definitions["types"]): Effect.Effect<Named, UnsupportedS
   );
 };
 
-const documentOf = ({ $defs, names }: Named): JsonSchema => {
+/** @hime5 schema-bindings.csharp-source.root-schema */
+type RootSchema = Readonly<{
+  $schema: string;
+  title: string;
+  type: string;
+  properties: Readonly<Record<string, Readonly<{ $ref: string }>>>;
+  required: readonly string[];
+  additionalProperties: boolean;
+  $defs: Named["$defs"];
+}>;
+
+const documentOf = ({ $defs, names }: Named): RootSchema => {
   const targets = Arr.dedupe(Rec.values(names));
   return {
     $schema: JSON_SCHEMA_DIALECT,
@@ -281,11 +292,11 @@ const extraLines = (
 };
 
 /** @internal */
-export const csharpSource = (
+export const csharpSource: (
   header: string,
   definitions: Definitions,
-): Effect.Effect<string, UnsupportedSchema> =>
-  Effect.gen(function* written() {
+) => Effect.Effect<string, UnsupportedSchema> = Effect.fn(
+  function* csharpSource(header, definitions) {
     const named = yield* namedOf(definitions.types);
     yield* pipe(
       unwritable(definitions),
@@ -293,4 +304,5 @@ export const csharpSource = (
     );
     const lines = yield* typeLines(definitions, documentOf(named));
     return pipe([header, ...lines, ...extraLines(definitions, named.names), ""], Arr.join("\n"));
-  });
+  },
+);

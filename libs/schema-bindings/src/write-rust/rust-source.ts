@@ -12,9 +12,9 @@ import type { Schema } from "effect";
 
 import { renamed } from "#/refuse-schema/index.ts";
 import type { UnsupportedSchema } from "#/refuse-schema/index.ts";
-import { declaredNames, refusalIn, render } from "#/render-rust/index.ts";
-import type { Rendering } from "#/render-rust/index.ts";
-import { itemOf } from "#/rust-item/index.ts";
+import { declaredNames, refusalIn, render } from "#/write-rust/render-rust/index.ts";
+import type { Rendering } from "#/write-rust/render-rust/index.ts";
+import { itemOf } from "#/write-rust/rust-item/index.ts";
 
 /** @hime5 schema-bindings.rust-source.types */
 type Types = Readonly<Record<string, Schema.Top>>;

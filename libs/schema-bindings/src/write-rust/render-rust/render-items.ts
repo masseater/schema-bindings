@@ -1,10 +1,10 @@
 import { Array, Match, String, pipe } from "effect";
 import type { Option } from "effect";
 
-import { enumLines, variantNaming, variantsOf } from "#/render-rust/render-enum.ts";
-import { camelCased, fieldLines, renameAllCamel } from "#/render-rust/render-fields.ts";
-import { rustType } from "#/render-rust/rust-type.ts";
-import type { Field, Item, Struct, Tagged, Ty, Variant } from "#/rust-item/index.ts";
+import { enumLines, variantNaming, variantsOf } from "#/write-rust/render-rust/render-enum.ts";
+import { camelCased, fieldLines, renameAllCamel } from "#/write-rust/render-rust/render-fields.ts";
+import { rustType } from "#/write-rust/render-rust/rust-type.ts";
+import type { Field, RustItem, Struct, Tagged, Ty, Variant } from "#/write-rust/rust-item/index.ts";
 
 import { attribute, docLines, escape } from "./rust-text.ts";
 
@@ -13,7 +13,7 @@ export interface Style {
   readonly derive: (base: readonly string[]) => string;
   readonly specta: (field: Field) => Option.Option<Ty>;
   readonly keepsNull: (field: Field) => boolean;
-  readonly comparable: (item: Item) => boolean;
+  readonly comparable: (item: RustItem) => boolean;
 }
 
 /** @hime5 schema-bindings.render-items.comparable-derives */
@@ -33,7 +33,7 @@ const VARIANT_FIELD = "        ";
 
 const dataDerive =
   (style: Style) =>
-  (item: Item): string =>
+  (item: RustItem): string =>
     style.derive(
       Match.value(style.comparable(item)).pipe(
         Match.when(true, () => EQ),
@@ -186,7 +186,7 @@ const tagged =
     ];
   };
 
-export const itemLines = (style: Style): ((item: Item) => readonly string[]) => {
+export const itemLines = (style: Style): ((item: RustItem) => readonly string[]) => {
   const enumeration = enumLines(style.derive(COPY));
   const structure = struct(style);
   const union = tagged(style);

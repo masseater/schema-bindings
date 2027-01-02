@@ -1,12 +1,12 @@
 import { Array, Match, Option, Predicate, pipe } from "effect";
 
-import { within } from "#/render-rust/rust-type.ts";
-import type { Field, Item, Ty } from "#/rust-item/index.ts";
+import { within } from "#/write-rust/render-rust/nested-types.ts";
+import type { Field, RustItem, Ty } from "#/write-rust/rust-item/index.ts";
 
 /** @hime5 schema-bindings.item-graph.place */
 export type Place = Readonly<{ path: string; ty: Ty }>;
 
-export const fieldsIn = (item: Item): readonly Field[] =>
+export const fieldsIn = (item: RustItem): readonly Field[] =>
   Match.value(item).pipe(
     Match.tagsExhaustive({
       Struct: ({ fields }) => fields,
@@ -20,7 +20,7 @@ export const fieldsIn = (item: Item): readonly Field[] =>
     }),
   );
 
-export const placesOf = (item: Item): readonly Place[] => {
+export const placesOf = (item: RustItem): readonly Place[] => {
   const { name } = item;
   if (Predicate.isTagged(item, "Alias")) {
     return [{ path: name, ty: item.ty }];
@@ -31,7 +31,7 @@ export const placesOf = (item: Item): readonly Place[] => {
   );
 };
 
-export const tysOf = (item: Item): readonly Ty[] =>
+export const tysOf = (item: RustItem): readonly Ty[] =>
   pipe(
     placesOf(item),
     Array.flatMap(({ ty }) => within(ty)),
@@ -54,7 +54,7 @@ const grown =
     return grown(next)(more);
   };
 
-export const lookup = (items: readonly Item[]): ((name: string) => Option.Option<Item>) => {
+export const lookup = (items: readonly RustItem[]): ((name: string) => Option.Option<RustItem>) => {
   const byName = new Map(
     pipe(
       items,
@@ -65,9 +65,9 @@ export const lookup = (items: readonly Item[]): ((name: string) => Option.Option
 };
 
 /** @hime5 schema-bindings.item-graph.reached */
-export type Reached = (item: Item) => readonly Item[];
+export type Reached = (item: RustItem) => readonly RustItem[];
 
-export const reachedIn = (items: readonly Item[]): Reached => {
+export const reachedIn = (items: readonly RustItem[]): Reached => {
   const find = lookup(items);
   const next = (name: string): readonly string[] =>
     pipe(find(name), Option.match({ onNone: () => [], onSome: (item) => namesIn(tysOf(item)) }));

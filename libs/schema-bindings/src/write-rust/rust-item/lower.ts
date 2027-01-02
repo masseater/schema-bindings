@@ -2,32 +2,38 @@ import { Array, Effect, Match, Option, Predicate, pipe } from "effect";
 import type { SchemaRepresentation } from "effect";
 
 import { UnsupportedSchema } from "#/refuse-schema/index.ts";
-import { numberType } from "#/rust-item/integer.ts";
-import { fieldIdentifier, snakeCase } from "#/rust-item/names.ts";
-import { boxed, dictionary, json, list, named, optional, prim, tuple } from "#/rust-item/types.ts";
-import type { Field, Ty } from "#/rust-item/types.ts";
-
-/** @hime5 schema-bindings.lower.representation */
-type Representation = SchemaRepresentation.Representation;
+import { numberType } from "#/write-rust/rust-item/integer.ts";
+import { fieldIdentifier, snakeCase } from "#/write-rust/rust-item/names.ts";
+import {
+  boxed,
+  dictionary,
+  json,
+  list,
+  named,
+  optional,
+  prim,
+  tuple,
+} from "#/write-rust/rust-item/types.ts";
+import type { Field, Ty } from "#/write-rust/rust-item/types.ts";
 
 /** @hime5 schema-bindings.lower.lowered */
 export type Lowered = Effect.Effect<Ty, UnsupportedSchema>;
 
-/** @hime5 schema-bindings.lower.single */
-const SINGLE = 1;
+/** @hime5 schema-bindings.lower.lone-length */
+const LONE_LENGTH = 1;
 
 const refuse =
   (path: string) =>
   (reason: string): Lowered =>
     Effect.fail(UnsupportedSchema.make({ path, reason }));
 
-const isNull = (representation: Representation): boolean =>
+const isNull = (representation: SchemaRepresentation.Representation): boolean =>
   Predicate.isTagged(representation, "Null");
 
-const isUndefined = (representation: Representation): boolean =>
+const isUndefined = (representation: SchemaRepresentation.Representation): boolean =>
   Predicate.isTagged(representation, "Undefined") || Predicate.isTagged(representation, "Void");
 
-const isAbsent = (representation: Representation): boolean =>
+const isAbsent = (representation: SchemaRepresentation.Representation): boolean =>
   isNull(representation) || isUndefined(representation);
 
 /** @hime5 schema-bindings.lower.parts */
@@ -83,10 +89,10 @@ const UNION_REASON =
 
 const union =
   (path: string, lower: Lower) =>
-  (representation: Representation): Lowered => {
+  (representation: SchemaRepresentation.Representation): Lowered => {
     const { members, nullable, undefinable } = partsOf(representation);
     return pipe(
-      Option.liftPredicate(members, (all) => all.length === SINGLE),
+      Option.liftPredicate(members, (all) => all.length === LONE_LENGTH),
       Option.flatMap(Array.head),
       Option.match({
         onNone: () => refuse(path)(UNION_REASON),
@@ -97,7 +103,7 @@ const union =
   };
 
 const isRecord = ({ indexSignatures, propertySignatures }: SchemaRepresentation.Objects): boolean =>
-  indexSignatures.length === SINGLE && Array.isReadonlyArrayEmpty(propertySignatures);
+  indexSignatures.length === LONE_LENGTH && Array.isReadonlyArrayEmpty(propertySignatures);
 
 const structReason = ({ indexSignatures }: SchemaRepresentation.Objects): string =>
   Match.value(Array.isReadonlyArrayEmpty(indexSignatures)).pipe(
@@ -124,7 +130,7 @@ const objects =
     );
 
 const isList = ({ elements, rest }: SchemaRepresentation.Arrays): boolean =>
-  Array.isReadonlyArrayEmpty(elements) && rest.length === SINGLE;
+  Array.isReadonlyArrayEmpty(elements) && rest.length === LONE_LENGTH;
 
 const isTuple = ({ elements, rest }: SchemaRepresentation.Arrays): boolean =>
   Array.isReadonlyArrayEmpty(rest) &&

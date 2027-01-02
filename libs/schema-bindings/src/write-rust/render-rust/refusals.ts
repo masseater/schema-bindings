@@ -1,13 +1,13 @@
 import { Array, Match, Option, Predicate, pipe } from "effect";
 
 import { UnsupportedSchema } from "#/refuse-schema/index.ts";
-import { constantName } from "#/render-rust/constants.ts";
-import { lookup, placesOf, reachedIn } from "#/render-rust/item-graph.ts";
-import type { Place, Reached } from "#/render-rust/item-graph.ts";
-import type { Rendering } from "#/render-rust/rendering.ts";
-import { within } from "#/render-rust/rust-type.ts";
-import { isRustIdentifier, isTypeName } from "#/rust-item/index.ts";
-import type { Constant, Item, Ty } from "#/rust-item/index.ts";
+import { constantName } from "#/write-rust/render-rust/constants.ts";
+import { lookup, placesOf, reachedIn } from "#/write-rust/render-rust/item-graph.ts";
+import type { Place, Reached } from "#/write-rust/render-rust/item-graph.ts";
+import { within } from "#/write-rust/render-rust/nested-types.ts";
+import type { Rendering } from "#/write-rust/render-rust/rendering.ts";
+import { isRustIdentifier, isTypeName } from "#/write-rust/rust-item/index.ts";
+import type { Constant, RustItem, Ty } from "#/write-rust/rust-item/index.ts";
 
 import { shortName } from "./rust-text.ts";
 
@@ -78,11 +78,11 @@ const endlessAliases = ({ items, imported }: Rendering): readonly Refused[] => {
 /** @hime5 schema-bindings.refusals.key-name */
 type KeyName = (key: Ty) => string;
 
-const keyNameIn = (items: readonly Item[]): KeyName => {
+const keyNameIn = (items: readonly RustItem[]): KeyName => {
   const find = lookup(items);
   const nameOfItem =
     (keyName: KeyName) =>
-    (item: Item): string =>
+    (item: RustItem): string =>
       Match.value(item).pipe(
         Match.tag("Alias", ({ ty }) => keyName(ty)),
         Match.tag("Enumeration", () => TEXT),

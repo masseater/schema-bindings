@@ -4,10 +4,10 @@ import { Array, Boolean, Match, Option, String, pipe } from "effect";
 const CONTROL_LIMIT = 0x20;
 
 /** @hime5 schema-bindings.rust-text.hex-radix */
-const HEX = 16;
+const HEX_RADIX = 16;
 
-/** @hime5 schema-bindings.rust-text.first-index */
-const FIRST = 0;
+/** @hime5 schema-bindings.rust-text.char-start */
+const CHAR_START = 0;
 
 /** @hime5 schema-bindings.rust-text.line-break */
 const LINE_BREAK = /\r\n|\r|\n/u;
@@ -43,7 +43,7 @@ export const shortName = (path: string): string =>
 const control = (char: string): Option.Option<number> =>
   pipe(
     char,
-    String.codePointAt(FIRST),
+    String.codePointAt(CHAR_START),
     Option.filter((point) => point < CONTROL_LIMIT),
   );
 
@@ -59,7 +59,7 @@ const escapeChar = (char: string): string =>
         control(value),
         Option.match({
           onNone: () => value,
-          onSome: (point) => `${raw`\u`}{${point.toString(HEX)}}`,
+          onSome: (point) => `${raw`\u`}{${point.toString(HEX_RADIX)}}`,
         }),
       ),
     ),
