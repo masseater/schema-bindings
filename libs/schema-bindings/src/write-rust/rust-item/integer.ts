@@ -4,8 +4,11 @@ import type { SchemaRepresentation } from "effect";
 /** @hime5 schema-bindings.integer.is-int-check */
 const IS_INT = "effect/schema/isInt";
 
-/** @hime5 schema-bindings.integer.zero */
-const ZERO = 0;
+/** @hime5 schema-bindings.integer.unsigned-min */
+const UNSIGNED_MIN = 0;
+
+/** @hime5 schema-bindings.integer.no-shift */
+const NO_SHIFT = 0;
 
 /** @hime5 schema-bindings.integer.step */
 const STEP = 1;
@@ -54,7 +57,7 @@ const shiftWhen =
   (flag: number | boolean | undefined): number =>
     Match.value(flag).pipe(
       Match.when(true, () => step),
-      Match.orElse(() => ZERO),
+      Match.orElse(() => NO_SHIFT),
     );
 
 const numbers = (values: readonly (number | boolean | undefined)[]): readonly number[] =>
@@ -105,11 +108,11 @@ const choose = (bounds: Bounds): string =>
       () => "f64",
     ),
     Match.when(
-      ({ min, max }) => min >= ZERO && max <= U32_MAX,
+      ({ min, max }) => min >= UNSIGNED_MIN && max <= U32_MAX,
       () => "u32",
     ),
     Match.when(
-      ({ min }) => min >= ZERO,
+      ({ min }) => min >= UNSIGNED_MIN,
       () => "u64",
     ),
     Match.when(
@@ -124,7 +127,7 @@ export const numberType = (checks: readonly SchemaRepresentation.Check[]): strin
   const int = pipe(flat, Array.some(isIntFilter));
   const step = Match.value(int).pipe(
     Match.when(true, () => STEP),
-    Match.orElse(() => ZERO),
+    Match.orElse(() => NO_SHIFT),
   );
   const payloads = pipe(flat, Array.map(payloadOf), Array.getSomes);
   const minimums = pipe(payloads, Array.flatMap(lows(step)));

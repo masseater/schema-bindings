@@ -1,8 +1,8 @@
 import { Array, Boolean, Option, Predicate, pipe } from "effect";
 
-import { rustType } from "#/render-rust/rust-type.ts";
-import { plainIdentifier, serdeCamelField } from "#/rust-item/index.ts";
-import type { Field, Ty } from "#/rust-item/index.ts";
+import { rustType } from "#/write-rust/render-rust/rust-type.ts";
+import { plainIdentifier, serdeCamelField } from "#/write-rust/rust-item/index.ts";
+import type { Field, Ty } from "#/write-rust/rust-item/index.ts";
 
 import { attribute, docLines, escape, when } from "./rust-text.ts";
 

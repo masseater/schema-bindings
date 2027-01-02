@@ -53,11 +53,11 @@ it.effect("without specta no specta attributes are written", () =>
 
 it.effect("a nullable enum becomes Option and a recursive struct is boxed", () =>
   Effect.gen(function* body() {
+    const Kind = Schema.Literals(["leaf", "branch"]).annotate({ identifier: "Kind" });
     interface Node {
-      readonly kind: "leaf" | "branch" | null;
+      readonly kind: typeof Kind.Type | null;
       readonly children: readonly Node[];
     }
-    const Kind = Schema.Literals(["leaf", "branch"]).annotate({ identifier: "Kind" });
     const NodeSchema = Schema.Struct({
       kind: Schema.NullOr(Kind),
       children: Schema.Array(Schema.suspend((): Schema.Codec<Node> => NodeSchema)),

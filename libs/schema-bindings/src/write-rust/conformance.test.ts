@@ -194,8 +194,8 @@ const Fixture = Schema.fromJsonString(
 
 type Encoded = typeof Samples.Encoded;
 
-/** @hime5 schema-bindings.test.rust-conformance.first */
-const FIRST = 0;
+/** @hime5 schema-bindings.test.rust-conformance.changed-position */
+const CHANGED_POSITION = 0;
 
 const decodeSamples = Schema.decodeUnknownExit(Samples);
 
@@ -224,7 +224,7 @@ const mutated =
       valid.points,
       Arr.map((point, index) =>
         Match.value(index).pipe(
-          Match.when(FIRST, () => withoutKey(remove)({ ...point, ...set })),
+          Match.when(CHANGED_POSITION, () => withoutKey(remove)({ ...point, ...set })),
           Match.orElse(() => point),
         ),
       ),

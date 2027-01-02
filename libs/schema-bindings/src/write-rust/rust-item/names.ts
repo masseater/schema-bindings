@@ -149,8 +149,8 @@ export const isTypeName = (name: string): boolean =>
 /** @hime5 schema-bindings.names.first-suffix */
 const FIRST_SUFFIX = 2;
 
-/** @hime5 schema-bindings.names.next-step */
-const NEXT = 1;
+/** @hime5 schema-bindings.names.suffix-step */
+const SUFFIX_STEP = 1;
 
 const orFallback =
   (fallback: string) =>
@@ -178,14 +178,14 @@ const firstFree =
   (separator: string) =>
   (name: string) =>
   (suffix: number): string => {
-    const candidate = Boolean.match(suffix === FIRST_SUFFIX - NEXT, {
+    const candidate = Boolean.match(suffix === FIRST_SUFFIX - SUFFIX_STEP, {
       onTrue: () => name,
       onFalse: () =>
         `${pipe(name, String.replace(TRAILING_UNDERSCORES, ""))}${separator}${globalThis.String(suffix)}`,
     });
     const used = pipe(taken, Array.contains(plainIdentifier(candidate)));
     return Boolean.match(used, {
-      onTrue: () => firstFree(taken)(separator)(name)(Math.max(suffix + NEXT, FIRST_SUFFIX)),
+      onTrue: () => firstFree(taken)(separator)(name)(Math.max(suffix + SUFFIX_STEP, FIRST_SUFFIX)),
       onFalse: () => candidate,
     });
   };
@@ -199,7 +199,7 @@ const distinctFrom =
       Array.match({
         onEmpty: (): readonly string[] => [],
         onNonEmpty: ([name, ...rest]) => {
-          const chosen = firstFree(taken)(separator)(name)(FIRST_SUFFIX - NEXT);
+          const chosen = firstFree(taken)(separator)(name)(FIRST_SUFFIX - SUFFIX_STEP);
           return [chosen, ...distinctFrom(separator)([...taken, plainIdentifier(chosen)])(rest)];
         },
       }),

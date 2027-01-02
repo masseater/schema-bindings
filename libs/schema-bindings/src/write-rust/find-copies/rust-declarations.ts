@@ -22,7 +22,6 @@ const NAME_FIELD = "name";
 /** @hime5 schema-bindings.rust-declarations.next-line */
 const NEXT_LINE = 1;
 
-/** @hime5 schema-bindings.rust-declarations.load */
 const loaded = once(() =>
   Effect.runPromise(
     Effect.gen(function* load() {

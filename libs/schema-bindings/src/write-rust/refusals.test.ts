@@ -18,11 +18,11 @@ const failure = (
 ): Effect.Effect<UnsupportedSchema, Effect.Success<ReturnType<typeof rust>>> =>
   Effect.flip(rust(types));
 
-/** @hime5 schema-bindings.test.rust-refusals.one */
-const ONE = 1;
+/** @hime5 schema-bindings.test.rust-refusals.low-rating */
+const LOW_RATING = 1;
 
-/** @hime5 schema-bindings.test.rust-refusals.two */
-const TWO = 2;
+/** @hime5 schema-bindings.test.rust-refusals.high-rating */
+const HIGH_RATING = 2;
 
 it.effect("an anonymous nested struct is refused with its path", () =>
   Effect.gen(function* body() {
@@ -48,7 +48,7 @@ it.effect("two different schemas under one name are refused", () =>
 
 it.effect("a union that is not string literals or tagged structs is refused", () =>
   Effect.gen(function* body() {
-    const Numbers = Schema.Literals([ONE, TWO]).annotate({ identifier: "Numbers" });
+    const Numbers = Schema.Literals([LOW_RATING, HIGH_RATING]).annotate({ identifier: "Numbers" });
     const refused = yield* failure({ Numbers });
 
     expect(refused).toMatchObject({
@@ -64,7 +64,7 @@ it.effect("one schema exported under two names is generated once", () =>
     const Kind = Schema.Literals(["sour", "sweet"]).annotate({ identifier: "Kind" });
     const { source } = yield* rust({ Kind, Again: Kind });
 
-    expect(String.split("pub enum Kind")(source)).toHaveLength(TWO);
+    expect(String.split("pub enum Kind")(source)).toHaveLength(HIGH_RATING);
     expect(source).not.toContain("Again");
   }),
 );

@@ -1,13 +1,13 @@
 import { Array, Match, Option, Predicate, Record, String, pipe } from "effect";
 
-import { constantLine, constantName } from "#/render-rust/constants.ts";
-import { fieldsIn, namesIn, reachedIn, tysOf } from "#/render-rust/item-graph.ts";
-import { PRESENT_LINES, nestsOption } from "#/render-rust/render-fields.ts";
-import { itemLines } from "#/render-rust/render-items.ts";
-import type { Rendering } from "#/render-rust/rendering.ts";
-import { rustType, spectaType, takesNull } from "#/render-rust/rust-type.ts";
-import type { AliasOf } from "#/render-rust/rust-type.ts";
-import type { Field, Item, Ty } from "#/rust-item/index.ts";
+import { constantLine, constantName } from "#/write-rust/render-rust/constants.ts";
+import { fieldsIn, namesIn, reachedIn, tysOf } from "#/write-rust/render-rust/item-graph.ts";
+import { PRESENT_LINES, nestsOption } from "#/write-rust/render-rust/render-fields.ts";
+import { itemLines } from "#/write-rust/render-rust/render-items.ts";
+import type { Rendering } from "#/write-rust/render-rust/rendering.ts";
+import { rustType, spectaType, takesNull } from "#/write-rust/render-rust/rust-type.ts";
+import type { AliasOf } from "#/write-rust/render-rust/rust-type.ts";
+import type { Field, RustItem, Ty } from "#/write-rust/rust-item/index.ts";
 
 import { PATH_SEPARATOR, shortName, when } from "./rust-text.ts";
 
@@ -16,16 +16,16 @@ const SPECTA_TYPE = "specta::Type";
 
 const isFloat = (ty: Ty): boolean => Predicate.isTagged(ty, "Prim") && ty.name === "f64";
 
-const hasFloat = (item: Item): boolean => pipe(tysOf(item), Array.some(isFloat));
+const hasFloat = (item: RustItem): boolean => pipe(tysOf(item), Array.some(isFloat));
 
-const comparableIn = (items: readonly Item[]): ((item: Item) => boolean) => {
+const comparableIn = (items: readonly RustItem[]): ((item: RustItem) => boolean) => {
   const reached = reachedIn(items);
   return (item) => !pipe([item, ...reached(item)], Array.some(hasFloat));
 };
 
 const isMap = (ty: Ty): boolean => Predicate.isTagged(ty, "Dictionary");
 
-const usesMap = (items: readonly Item[]): boolean =>
+const usesMap = (items: readonly RustItem[]): boolean =>
   pipe(items, Array.flatMap(tysOf), Array.some(isMap));
 
 const derivePaths = (derive: readonly string[]): readonly string[] =>
@@ -55,9 +55,10 @@ const importLines = (rendering: Rendering): readonly string[] => {
   );
 };
 
-const namesItself = (item: Item): boolean => pipe(namesIn(tysOf(item)), Array.contains(item.name));
+const namesItself = (item: RustItem): boolean =>
+  pipe(namesIn(tysOf(item)), Array.contains(item.name));
 
-const allowLines = (items: readonly Item[]): readonly string[] => {
+const allowLines = (items: readonly RustItem[]): readonly string[] => {
   const lints = [
     ...when(pipe(items, Array.flatMap(fieldsIn), Array.some(nestsOption)))(() => [
       "clippy::option_option",
@@ -69,7 +70,7 @@ const allowLines = (items: readonly Item[]): readonly string[] => {
   ]);
 };
 
-const aliasesOf = (items: readonly Item[]): ReadonlyMap<string, Ty> =>
+const aliasesOf = (items: readonly RustItem[]): ReadonlyMap<string, Ty> =>
   new Map(
     pipe(
       items,

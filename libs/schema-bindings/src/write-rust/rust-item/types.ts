@@ -23,8 +23,8 @@ export interface Optional {
   readonly of: Ty;
 }
 
-/** @hime5 schema-bindings.types.list */
-export interface List {
+/** @hime5 schema-bindings.types.repeated */
+export interface Repeated {
   readonly _tag: "List";
   readonly of: Ty;
 }
@@ -49,7 +49,7 @@ export interface Boxed {
 }
 
 /** @hime5 schema-bindings.types.ty */
-export type Ty = Prim | Json | Named | Optional | List | Dictionary | Tuple | Boxed;
+export type Ty = Prim | Json | Named | Optional | Repeated | Dictionary | Tuple | Boxed;
 
 /** @hime5 schema-bindings.types.field */
 export interface Field {
@@ -100,8 +100,8 @@ export interface Alias {
   readonly ty: Ty;
 }
 
-/** @hime5 schema-bindings.types.item */
-export type Item = Struct | Enumeration | Tagged | Alias;
+/** @hime5 schema-bindings.types.rust-item */
+export type RustItem = Struct | Enumeration | Tagged | Alias;
 
 /** @hime5 schema-bindings.types.constant */
 export interface Constant {
